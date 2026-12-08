@@ -36,16 +36,29 @@ export function countWords(id) {
 
 // Ejercicio 7
 export function addImage() {
+  let imagen = document.createElement('img');
 
-  let imagen = document.createElement("img");
+  imagen.src = 'imagen.jpg';
+  imagen.alt = 'Imagen del ejercicio 7';
+  imagen.style.width = '300px';
 
-  imagen.src = "imagen.jpg";
-  imagen.alt = "Imagen del ejercicio 7";
-  imagen.style.width = "300px";
-
-  let contenedor = document.getElementById("imagen");
+  let contenedor = document.getElementById('imagen');
 
   if (contenedor) {
     contenedor.appendChild(imagen);
   }
+}
+
+/// EJ 8 - ELOI MORENO
+
+export function mostrarOpcionsEnDiv(idDivSortida) {
+  const select = document.getElementById('opcions_llista');
+  const divSortida = document.getElementById(idDivSortida);
+
+  let sortida = '';
+  for (let opcio of select.options) {
+    sortida += opcio.textContent.trim() + ' ';
+  }
+
+  divSortida.textContent = sortida
 }
